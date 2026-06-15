@@ -1,0 +1,23 @@
+1.
+
+SELECT `id`, `date`, YEAR(`date`) AS year, MONTH(`date`) AS mon, DAY(`date`) AS day FROM `orders`;
+
+
+2.
+
+SELECT `id`, DATE(`date`) AS date, DATE(`date`) + INTERVAL 1 DAY AS next_day FROM `orders`;
+
+
+3.
+
+SELECT `id`, DATE(`date`) AS date, UNIX_TIMESTAMP(`date`) AS seconds_from_epoche_start FROM `orders`;
+
+
+4.
+
+SELECT count(*) FROM `orders` WHERE `date` BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+
+5.
+
+SELECT `id`, DATE(`date`) AS `date`, JSON_OBJECT('id', `id`, 'date', DATE(`date`)) FROM `orders`;
